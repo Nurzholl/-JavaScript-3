@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Практическая работа по JavaScript №3</title>
+    <style>
+
+  p {
+    color: #26b72b;
+  }
+  code {
+    font-weight: bold;
+  }
+</style>
+    </head>
+ <body>
+    <div class="container">
+<h1>склад техники</h1>
+<div class="stats">
+    <div class="stat-card">
+        <h2>всего записей</h2>
+        <div class="value" id="totalCount">0</div>
+    </div>
+    <div class="stat-card">
+        <h2>средняя цена</h2>
+        <div class="value" id="averageValue">0</div>
+    </div>
+     <div class="stat-card">
+        <h2>в наличии</h2>
+        <div class="value" id="activeCount">0</div>
+    </div>
+     <div class="stat-card">
+        <h2>выдано/списано</h2>
+        <div class="value" id="inactiveCount">0</div>
+    </div>
+        </div>
+
+        <div id="message" class="message"></div>
+
+         <div class="form-container">
+            <h3>Добавление / Редактирование техники</h3>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="title">Название устройства *</label>
+                    <input type="text" id="title" placeholder="Например: Ноутбук Dell XPS">
+                </div>
+                <div class="form-group">
+                    <label for="category">Категория *</label>
+                    <select id="category">
+                        <option value="">Выберите категорию</option>
+                        <option value="Ноутбуки">Ноутбуки</option>
+                        <option value="Компьютеры">Компьютеры</option>
+                        <option value="Мониторы">Мониторы</option>
+                        <option value="Принтеры">Принтеры</option>
+                        <option value="Сетевое оборудование">Сетевое оборудование</option>
+                        <option value="Периферия">Периферия</option>
+                        <option value="Комплектующие">Комплектующие</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="value">Цена (₽) *</label>
+                    <input type="number" id="value" min="0" max="999999" placeholder="0 - 999999">
+                </div>
+                <div class="form-group">
+                    <label for="status">Статус *</label>
+                    <select id="status">
+                        <option value="active">В наличии</option>
+                        <option value="done">Выдана</option>
+                        <option value="archived">Списана</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <button id="saveBtn" class="btn btn-primary">💾 Сохранить</button>
+                </div>
+                <div class="form-group">
+                    <button id="resetBtn" class="btn btn-secondary">🔄 Сброс</button>
+                </div>
+            </div>
+        </div>
+      
+        <div class="controls">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="🔍 Поиск по названию...">
+            </div>
+            <div class="filter-box">
+                <select id="statusFilter">
+                    <option value="all">Все статусы</option>
+                    <option value="active">В наличии</option>
+                    <option value="done">Выдана</option>
+                    <option value="archived">Списана</option>
+                </select>
+            </div>
+            <div class="sort-box">
+                <select id="sortSelect">
+                    <option value="none">Без сортировки</option>
+                    <option value="asc">По цене ↑ (возрастание)</option>
+                    <option value="desc">По цене ↓ (убывание)</option>
+                </select>
+            </div>
+        </div>
+        
+        <table id="itemsTable">
+            <thead>
+                <tr>
+                    <th>№</th>
+                    <th>Название</th>
+                    <th>Категория</th>
+                    <th>Цена (Т)</th>
+                    <th>Статус</th>
+                    <th>Действия</th>
+                </tr>
+            </thead>
+            <tbody id="tableBody">
+                <tr>
+                    <td colspan="6" class="empty-message">Записей нет. Добавьте первую запись!</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+<script src="script.js"></script>
+  </body>
+</html>
+ 
+ 
